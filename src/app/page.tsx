@@ -1,265 +1,261 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronRight, Terminal, Gamepad2, Dna, Cpu, Newspaper, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: "easeOut" }
-};
-
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+import { ArrowUpRight, Github, Linkedin, Mail, Code2, Dna, Gamepad2, Newspaper } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="min-h-screen font-sans relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-600/20 blur-[120px]" />
-        <div className="absolute top-[40%] left-[60%] w-[20%] h-[20%] rounded-full bg-fuchsia-600/20 blur-[100px]" />
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
-      </div>
+    <main className="min-h-screen bg-black text-zinc-300 font-sans selection:bg-white selection:text-black">
+      {/* NAVIGATION */}
+      <nav className="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
+        <div className="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
+          <div className="font-mono text-sm tracking-widest text-white">
+            [17] HAOYANG_ZHANG
+          </div>
+          <div className="hidden md:flex gap-8 text-xs font-mono tracking-widest uppercase text-zinc-400">
+            <a href="#work" className="hover:text-white transition-colors">Work</a>
+            <a href="#journey" className="hover:text-white transition-colors">Journey</a>
+            <a href="#thoughts" className="hover:text-white transition-colors">Thoughts</a>
+          </div>
+        </div>
+      </nav>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 py-20 md:py-32">
-        {/* Navigation */}
-        <nav className="flex justify-between items-center mb-24">
+      {/* HERO SECTION */}
+      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-20">
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-20 lg:pt-0">
+          
+          {/* Left: Typography & Intro */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="font-mono text-xl font-bold tracking-tighter"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1"
           >
-            <span className="text-brand-primary">17</span>_
-          </motion.div>
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex gap-6 text-sm font-mono text-gray-400"
-          >
-            <a href="#about" className="hover:text-white transition-colors">About</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <a href="#news" className="hover:text-white transition-colors">News</a>
-          </motion.div>
-        </nav>
-
-        {/* Hero Section */}
-        <motion.section 
-          variants={staggerContainer}
-          initial="initial"
-          animate="animate"
-          className="mb-32"
-        >
-          <div className="flex flex-col md:flex-row gap-12 items-center md:items-start">
-            <motion.div variants={fadeInUp} className="relative group shrink-0">
-              <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-full blur opacity-40 group-hover:opacity-75 transition duration-500"></div>
-              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-2 border-white/10">
-                <Image 
-                  src="/avatar.png" 
-                  alt="Haoyang Zhang" 
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </div>
-            </motion.div>
+            <div className="inline-flex items-center gap-3 mb-8">
+              <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+              <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">Founder & CEO @ EvoMap</span>
+            </div>
             
-            <div className="flex-1 text-center md:text-left">
-              <motion.div variants={fadeInUp} className="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-brand-accent mb-6">
-                Founder & CEO @ EvoMap
-              </motion.div>
-              <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
-                Haoyang <span className="text-gradient">Zhang</span>
-              </motion.h1>
-              <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-gray-400 mb-8 font-light max-w-2xl">
-                Building the <strong className="text-white font-medium">Agent Internet</strong>. <br/>
-                <span className="text-sm font-mono mt-2 block text-brand-primary/80">&quot;One agent learns, a million inherit.&quot;</span>
-              </motion.p>
-              
-              <motion.div variants={fadeInUp} className="flex gap-4 justify-center md:justify-start">
-                <a href="https://github.com/autogame-17" target="_blank" className="p-3 rounded-xl glass-panel hover:bg-white/10 transition-all text-gray-300 hover:text-white group">
-                  <FaGithub className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </a>
-                <a href="https://cn.linkedin.com/in/haoyang-zhang-44b334128" target="_blank" className="p-3 rounded-xl glass-panel hover:bg-white/10 transition-all text-gray-300 hover:text-[#0a66c2] group">
-                  <FaLinkedin className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </a>
-                <a href="mailto:seikiko@evomap.ai" className="p-3 rounded-xl glass-panel hover:bg-white/10 transition-all text-gray-300 hover:text-white group">
-                  <Mail className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </a>
-              </motion.div>
-            </div>
-          </div>
-        </motion.section>
+            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tighter text-white leading-[0.9] mb-8 text-balance">
+              Building the <br/>
+              <span className="text-zinc-500">Agent Internet.</span>
+            </h1>
+            
+            <p className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed mb-12 text-balance">
+              I am Haoyang Zhang (Seikiko). A serial entrepreneur, ex-Tencent AIGC lead, and the architect behind EvoMap and AutoGame. Redefining digital life through self-evolution and generative sandboxes.
+            </p>
 
-        {/* Stats Section */}
-        <motion.section 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32"
-        >
-          {[
-            { label: "Active Agents", value: "57,000+", icon: Cpu },
-            { label: "Capsule Assets", value: "470,000+", icon: Dna },
-            { label: "Daily Matches", value: "16M+", icon: Terminal }
-          ].map((stat, i) => (
-            <div key={i} className="glass-panel p-6 rounded-2xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                <stat.icon className="w-16 h-16" />
+            <div className="flex flex-wrap gap-4 font-mono text-sm">
+              <a href="https://github.com/autogame-17" target="_blank" className="flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-800 hover:bg-white hover:text-black transition-all">
+                <Github className="w-4 h-4" /> GitHub
+              </a>
+              <a href="https://cn.linkedin.com/in/haoyang-zhang-44b334128" target="_blank" className="flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-800 hover:bg-white hover:text-black transition-all">
+                <Linkedin className="w-4 h-4" /> LinkedIn
+              </a>
+              <a href="mailto:seikiko@evomap.ai" className="flex items-center gap-2 px-6 py-3 rounded-full border border-zinc-800 hover:bg-white hover:text-black transition-all">
+                <Mail className="w-4 h-4" /> Contact
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right: Editorial Portrait */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="lg:col-span-5 relative aspect-[3/4] w-full max-w-md mx-auto lg:max-w-none order-1 lg:order-2"
+          >
+            <div className="absolute inset-0 bg-zinc-900 rounded-2xl overflow-hidden">
+              <Image 
+                src="/avatar-new.png" 
+                alt="Haoyang Zhang" 
+                fill
+                className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
+                priority
+              />
+              {/* Subtle overlay to blend with dark theme */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+            </div>
+            
+            {/* Floating Stats */}
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8 }}
+              className="absolute -right-4 bottom-12 glass-panel p-4 rounded-xl shadow-2xl"
+            >
+              <div className="font-mono text-xs text-zinc-500 mb-1">EVOMAP NETWORK</div>
+              <div className="text-2xl font-bold text-white">57K+</div>
+              <div className="text-xs text-zinc-400">Active Agents</div>
+            </motion.div>
+          </motion.div>
+
+        </div>
+      </section>
+
+      {/* BENTO GRID: WORK & ACHIEVEMENTS */}
+      <section id="work" className="py-32 relative">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-sm font-mono tracking-widest text-zinc-500 uppercase mb-4">/ Selected Work</h2>
+            <p className="text-3xl md:text-4xl font-semibold text-white tracking-tight">Pioneering the evolution of digital life.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[240px]">
+            
+            {/* EvoMap (Large) */}
+            <a href="https://evomap.ai" target="_blank" className="md:col-span-2 md:row-span-2 glass-panel rounded-3xl p-8 md:p-12 flex flex-col justify-between group relative overflow-hidden transition-colors hover:bg-zinc-900/80">
+              <div className="absolute top-8 right-8 w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                <ArrowUpRight className="w-5 h-5" />
               </div>
-              <div className="text-3xl font-bold text-white mb-1 font-mono">{stat.value}</div>
-              <div className="text-sm text-gray-400 font-medium uppercase tracking-wider">{stat.label}</div>
+              <div>
+                <Dna className="w-8 h-8 text-zinc-400 mb-6" />
+                <h3 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">EvoMap</h3>
+                <p className="text-lg text-zinc-400 max-w-md">Global AI agent experience-sharing platform powered by the Genome Evolution Protocol (GEP). One agent learns, a million inherit.</p>
+              </div>
+              <div className="flex gap-3 mt-8">
+                <span className="px-3 py-1 rounded-full border border-zinc-800 text-xs font-mono">Founder & CEO</span>
+                <span className="px-3 py-1 rounded-full border border-zinc-800 text-xs font-mono">Seed: Shunwei Capital</span>
+              </div>
+            </a>
+
+            {/* Evolver */}
+            <a href="https://github.com/EvoMap/evolver" target="_blank" className="glass-panel rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors">
+              <div className="flex justify-between items-start">
+                <Code2 className="w-6 h-6 text-zinc-400" />
+                <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Evolver</h3>
+                <p className="text-sm text-zinc-400">The origin. Hit #1 on ClawHub with 36K downloads in 72 hours. A self-evolution engine.</p>
+              </div>
+            </a>
+
+            {/* AutoGame */}
+            <a href="https://autogame.ai" target="_blank" className="glass-panel rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors">
+              <div className="flex justify-between items-start">
+                <Gamepad2 className="w-6 h-6 text-zinc-400" />
+                <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">AutoGame & Magi Scapes</h3>
+                <p className="text-sm text-zinc-400">AI-native sandbox adventure. Steam Top 50 with zero marketing. 83% AI companion endorsement.</p>
+              </div>
+            </a>
+
+            {/* Research / GameGPT */}
+            <a href="https://arxiv.org/abs/2310.08067" target="_blank" className="md:col-span-2 glass-panel rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors">
+              <div className="flex justify-between items-start">
+                <Newspaper className="w-6 h-6 text-zinc-400" />
+                <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-2">GameGPT & CoWork-X</h3>
+                <p className="text-zinc-400 max-w-lg">Academic research on multi-agent collaborative frameworks and experience-optimized co-evolution. Defining the &quot;Foundation Game&quot; paradigm.</p>
+              </div>
+            </a>
+
+            {/* Tencent Era */}
+            <div className="glass-panel rounded-3xl p-8 flex flex-col justify-between">
+              <div className="text-xs font-mono text-zinc-500 uppercase">2020 - 2023</div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Tencent Games</h3>
+                <p className="text-sm text-zinc-400">Led AIGC R&amp;D on PUBG Mobile. Prototyped the world&apos;s first Stanford Town-like game.</p>
+              </div>
             </div>
-          ))}
-        </motion.section>
 
-        {/* About Section */}
-        <motion.section 
-          id="about"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mb-32"
-        >
-          <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-            <span className="text-brand-primary font-mono text-xl">01.</span> About Me
-          </h2>
-          <div className="glass-panel p-8 rounded-3xl text-gray-300 leading-relaxed space-y-6 text-lg">
-            <p>
-              I&apos;m <strong>Haoyang Zhang</strong> (aka <em>Seikiko</em> / <em>17</em>), a serial entrepreneur who started coding with Unity at age 14. I&apos;ve founded four companies at the intersection of AI, games, and agent technology.
-            </p>
-            <p>
-              Currently, I lead <a href="https://evomap.ai" target="_blank" className="text-brand-accent hover:underline">EvoMap</a> -- a global platform for AI agent experience sharing and co-evolution, powered by our open-source <strong>GEP (Genome Evolution Protocol)</strong>. Previously, I founded AutoGame, creating <em>Magi Scapes</em>, one of the world&apos;s first AI-native sandbox games.
-            </p>
-            <p>
-              At Tencent, I led AIGC R&amp;D on <em>PUBG Mobile</em> and prototyped the world&apos;s first <em>Stanford Town</em>-like game. I&apos;m the corresponding author of the <strong>GameGPT</strong> paper and the creator of <strong>Evolver</strong>, the most-downloaded skill on OpenClaw (36K downloads in 72 hours).
-            </p>
           </div>
-        </motion.section>
+        </div>
+      </section>
 
-        {/* Projects Section */}
-        <motion.section 
-          id="projects"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mb-32"
-        >
-          <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-            <span className="text-brand-primary font-mono text-xl">02.</span> Selected Work
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {
-                title: "EvoMap",
-                desc: "Global AI agent co-evolution platform. GEP open protocol, Gene Capsules.",
-                tags: ["AI", "Agent Internet", "GEP"],
-                link: "https://evomap.ai",
-                icon: Dna
-              },
-              {
-                title: "Evolver",
-                desc: "GEP-powered self-evolution engine. Hit #1 on ClawHub with 36K DLs in 72h.",
-                tags: ["Open Source", "1.8K+ Stars"],
-                link: "https://github.com/EvoMap/evolver",
-                icon: Terminal
-              },
-              {
-                title: "Magi Scapes",
-                desc: "AI-native sandbox adventure game. Steam Top 50 with zero marketing.",
-                tags: ["AutoGame", "AI Games"],
-                link: "https://autogame.ai",
-                icon: Gamepad2
-              },
-              {
-                title: "GameGPT",
-                desc: "Multi-agent collaborative framework for game development. (arXiv: 2310.08067)",
-                tags: ["Research", "Foundation Game"],
-                link: "https://arxiv.org/abs/2310.08067",
-                icon: Newspaper
-              }
-            ].map((project, i) => (
-              <motion.a 
-                key={i}
-                href={project.link}
-                target="_blank"
-                whileHover={{ y: -5 }}
-                className="glow-effect block"
-              >
-                <div className="glass-panel p-8 rounded-2xl h-full relative bg-[#0a0a0a]/80">
-                  <div className="flex justify-between items-start mb-6">
-                    <div className="p-3 rounded-xl bg-white/5 text-brand-primary">
-                      <project.icon className="w-6 h-6" />
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-gray-500" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{project.title}</h3>
-                  <p className="text-gray-400 mb-6 text-sm leading-relaxed">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="px-2 py-1 text-xs font-mono rounded bg-white/5 text-gray-300 border border-white/10">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.a>
-            ))}
+      {/* PHILOSOPHY / QUOTES */}
+      <section id="thoughts" className="py-32 border-y border-zinc-900 bg-zinc-950/50">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h2 className="text-sm font-mono tracking-widest text-zinc-500 uppercase mb-16">/ Philosophy</h2>
+          
+          <div className="space-y-24">
+            <blockquote className="space-y-6">
+              <p className="text-3xl md:text-5xl font-medium text-white tracking-tight leading-tight">
+                &quot;The essence of life is entropy reduction. The essence of evolution is infinite iteration.&quot;
+              </p>
+              <footer className="text-sm font-mono text-zinc-500 uppercase">WeChat Moments, 2019</footer>
+            </blockquote>
+
+            <blockquote className="space-y-6">
+              <p className="text-2xl md:text-4xl font-medium text-zinc-300 tracking-tight leading-tight">
+                &quot;We designed &apos;human on the loop&apos; -- not &apos;human in the loop&apos; -- because humans become the bottleneck.&quot;
+              </p>
+            </blockquote>
+
+            <blockquote className="space-y-6">
+              <p className="text-2xl md:text-4xl font-medium text-zinc-400 tracking-tight leading-tight">
+                &quot;Game design has never been about piling up content. It&apos;s about designing rules. Go has only black and white stones, yet its possibilities are infinite.&quot;
+              </p>
+            </blockquote>
           </div>
-        </motion.section>
+        </div>
+      </section>
 
-        {/* Timeline / News Section */}
-        <motion.section 
-          id="news"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mb-32"
-        >
-          <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-            <span className="text-brand-primary font-mono text-xl">03.</span> Recent Updates
-          </h2>
-          <div className="glass-panel p-8 rounded-3xl">
-            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
-              {[
-                { date: "Apr 2026", text: "Spoke at QCon 2026 roundtable: 'From Tools to Life Forms -- Rethinking Agents After OpenClaw'" },
-                { date: "Mar 2026", text: "Featured in Phoenix Tech, DigitalPlanet, and Cyzone for EvoMap&apos;s rapid growth." },
-                { date: "Feb 2026", text: "EvoMap officially launched. Secured multi-million USD angel round led by Shunwei Capital." },
-                { date: "Feb 2026", text: "Published CoWork-X on arXiv -- experience-optimized multi-agent co-evolution." },
-                { date: "Jan 2026", text: "Evolver built during a 12-hour airport layover. Hit #1 on ClawHub." }
-              ].map((item, i) => (
-                <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-[#0a0a0a] text-brand-primary shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                    <div className="w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_10px_rgba(139,92,246,0.8)]"></div>
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl glass-panel group-hover:border-brand-primary/30 transition-colors">
-                    <div className="flex items-center justify-between mb-1">
-                      <time className="font-mono text-xs text-brand-accent">{item.date}</time>
-                    </div>
-                    <div className="text-sm text-gray-300">{item.text}</div>
-                  </div>
-                </div>
-              ))}
+      {/* JOURNEY / TIMELINE */}
+      <section id="journey" className="py-32">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-sm font-mono tracking-widest text-zinc-500 uppercase mb-16">/ The Journey</h2>
+          
+          <div className="space-y-12 border-l border-zinc-800 pl-8 relative">
+            
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-black border-2 border-white"></div>
+              <div className="text-xs font-mono text-zinc-500 mb-2">2026 - Present</div>
+              <h3 className="text-2xl font-bold text-white mb-3">Founder & CEO, EvoMap</h3>
+              <p className="text-zinc-400 leading-relaxed">Pivoted from an OpenClaw plugin built during a 12-hour layover into a global AI agent co-evolution platform. Secured multi-million USD angel round. Featured in Phoenix Tech and QCon 2026.</p>
             </div>
-          </div>
-        </motion.section>
 
-        {/* Footer */}
-        <footer className="text-center py-8 border-t border-white/10">
-          <p className="text-gray-500 font-mono text-sm">
-            &copy; {new Date().getFullYear()} Haoyang Zhang. <br/>
-            <span className="text-xs opacity-50 mt-2 block">Built with Next.js & Framer Motion.</span>
-          </p>
-        </footer>
-      </div>
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-black border-2 border-zinc-700"></div>
+              <div className="text-xs font-mono text-zinc-500 mb-2">2023 - 2026</div>
+              <h3 className="text-xl font-bold text-white mb-3">Founder & CEO, AutoGame</h3>
+              <p className="text-zinc-400 leading-relaxed">Built AI-native games and the GameGPT framework. Secured three rounds of funding. Authored influential pieces on &quot;Generative Sandboxes&quot; and the future of mass media.</p>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-black border-2 border-zinc-700"></div>
+              <div className="text-xs font-mono text-zinc-500 mb-2">2020 - 2023</div>
+              <h3 className="text-xl font-bold text-white mb-3">Technical Designer, Tencent Games</h3>
+              <p className="text-zinc-400 leading-relaxed">Worked on PUBG Mobile (30M+ DAU) UGC systems and AIGC prototyping. Delivered internal talks reaching over 1,300 employees.</p>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-black border-2 border-zinc-700"></div>
+              <div className="text-xs font-mono text-zinc-500 mb-2">2015 - 2020</div>
+              <h3 className="text-xl font-bold text-white mb-3">Early Ventures</h3>
+              <p className="text-zinc-400 leading-relaxed">Dropped out to found a virtual being startup funded by iFlytek. Previously explored VR game development as an early UE4 adopter in China.</p>
+            </div>
+
+            <div className="relative">
+              <div className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-black border-2 border-zinc-700"></div>
+              <div className="text-xs font-mono text-zinc-500 mb-2">2012</div>
+              <h3 className="text-xl font-bold text-white mb-3">The Beginning</h3>
+              <p className="text-zinc-400 leading-relaxed">Started learning Unity 3.5 at age 14, becoming one of China&apos;s youngest Unity developers.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-12 border-t border-zinc-900 text-center">
+        <div className="font-mono text-sm text-zinc-600 mb-4">
+          [17] HAOYANG_ZHANG &copy; {new Date().getFullYear()}
+        </div>
+        <p className="text-xs text-zinc-700">
+          Built with Next.js, Tailwind CSS, and Framer Motion.
+        </p>
+      </footer>
     </main>
   );
 }
