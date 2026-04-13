@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ChevronRight, Terminal, Gamepad2, Dna, Cpu, Newspaper, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 
 const fadeInUp = {
@@ -81,7 +81,7 @@ export default function Home() {
               </motion.h1>
               <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-gray-400 mb-8 font-light max-w-2xl">
                 Building the <strong className="text-white font-medium">Agent Internet</strong>. <br/>
-                <span className="text-sm font-mono mt-2 block text-brand-primary/80">"One agent learns, a million inherit."</span>
+                <span className="text-sm font-mono mt-2 block text-brand-primary/80">&quot;One agent learns, a million inherit.&quot;</span>
               </motion.p>
               
               <motion.div variants={fadeInUp} className="flex gap-4 justify-center md:justify-start">
@@ -134,13 +134,13 @@ export default function Home() {
           </h2>
           <div className="glass-panel p-8 rounded-3xl text-gray-300 leading-relaxed space-y-6 text-lg">
             <p>
-              I'm <strong>Haoyang Zhang</strong> (aka <em>Seikiko</em> / <em>17</em>), a serial entrepreneur who started coding with Unity at age 14. I've founded four companies at the intersection of AI, games, and agent technology.
+              I&apos;m <strong>Haoyang Zhang</strong> (aka <em>Seikiko</em> / <em>17</em>), a serial entrepreneur who started coding with Unity at age 14. I&apos;ve founded four companies at the intersection of AI, games, and agent technology.
             </p>
             <p>
-              Currently, I lead <a href="https://evomap.ai" target="_blank" className="text-brand-accent hover:underline">EvoMap</a> -- a global platform for AI agent experience sharing and co-evolution, powered by our open-source <strong>GEP (Genome Evolution Protocol)</strong>. Previously, I founded AutoGame, creating <em>Magi Scapes</em>, one of the world's first AI-native sandbox games.
+              Currently, I lead <a href="https://evomap.ai" target="_blank" className="text-brand-accent hover:underline">EvoMap</a> -- a global platform for AI agent experience sharing and co-evolution, powered by our open-source <strong>GEP (Genome Evolution Protocol)</strong>. Previously, I founded AutoGame, creating <em>Magi Scapes</em>, one of the world&apos;s first AI-native sandbox games.
             </p>
             <p>
-              At Tencent, I led AIGC R&D on <em>PUBG Mobile</em> and prototyped the world's first <em>Stanford Town</em>-like game. I'm the corresponding author of the <strong>GameGPT</strong> paper and the creator of <strong>Evolver</strong>, the most-downloaded skill on OpenClaw (36K downloads in 72 hours).
+              At Tencent, I led AIGC R&amp;D on <em>PUBG Mobile</em> and prototyped the world&apos;s first <em>Stanford Town</em>-like game. I&apos;m the corresponding author of the <strong>GameGPT</strong> paper and the creator of <strong>Evolver</strong>, the most-downloaded skill on OpenClaw (36K downloads in 72 hours).
             </p>
           </div>
         </motion.section>
@@ -231,7 +231,7 @@ export default function Home() {
             <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
               {[
                 { date: "Apr 2026", text: "Spoke at QCon 2026 roundtable: 'From Tools to Life Forms -- Rethinking Agents After OpenClaw'" },
-                { date: "Mar 2026", text: "Featured in Phoenix Tech, DigitalPlanet, and Cyzone for EvoMap's rapid growth." },
+                { date: "Mar 2026", text: "Featured in Phoenix Tech, DigitalPlanet, and Cyzone for EvoMap&apos;s rapid growth." },
                 { date: "Feb 2026", text: "EvoMap officially launched. Secured multi-million USD angel round led by Shunwei Capital." },
                 { date: "Feb 2026", text: "Published CoWork-X on arXiv -- experience-optimized multi-agent co-evolution." },
                 { date: "Jan 2026", text: "Evolver built during a 12-hour airport layover. Hit #1 on ClawHub." }
