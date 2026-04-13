@@ -51,7 +51,7 @@ export default function Home() {
           <div className="font-mono text-sm tracking-widest text-white">[17] HAOYANG_ZHANG</div>
           <div className="flex items-center gap-6">
             <div className="hidden md:flex gap-6 text-xs font-mono tracking-widest uppercase text-zinc-400">
-              {["about", "work", "media", "journey", "thoughts"].map((s) => (
+              {["about", "work", "journey", "thoughts"].map((s) => (
                 <a key={s} href={`#${s}`} className="hover:text-white transition-colors">{t(`nav_${s}`)}</a>
               ))}
             </div>
@@ -171,7 +171,6 @@ export default function Home() {
               </div>
               <div className="flex gap-3 mt-8">
                 <span className="px-3 py-1 rounded-full border border-zinc-800 text-xs font-mono">{t("evomap_tag1")}</span>
-                <span className="px-3 py-1 rounded-full border border-zinc-800 text-xs font-mono">{t("evomap_tag2")}</span>
               </div>
             </a>
             <a href="https://github.com/EvoMap/evolver" target="_blank" className={`${PANEL} rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors`}>
@@ -182,28 +181,18 @@ export default function Home() {
               <div className="flex justify-between items-start"><Gamepad2 className="w-6 h-6 text-zinc-400" /><ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" /></div>
               <div><h3 className="text-xl font-bold text-white mb-2">{t("autogame_title")}</h3><p className="text-sm text-zinc-400">{t("autogame_desc")}</p></div>
             </a>
-            <a href="https://arxiv.org/abs/2310.08067" target="_blank" className={`md:col-span-2 ${PANEL} rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors`}>
+            <a href="https://arxiv.org/abs/2310.08067" target="_blank" className={`${PANEL} rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors`}>
               <div className="flex justify-between items-start"><Newspaper className="w-6 h-6 text-zinc-400" /><ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" /></div>
-              <div><h3 className="text-2xl font-bold text-white mb-2">{t("research_title")}</h3><p className="text-zinc-400 max-w-lg">{t("research_desc")}</p></div>
+              <div><h3 className="text-xl font-bold text-white mb-2">{t("gamegpt_title")}</h3><p className="text-sm text-zinc-400">{t("gamegpt_desc")}</p></div>
+            </a>
+            <a href="https://arxiv.org/abs/2602.05004" target="_blank" className={`${PANEL} rounded-3xl p-8 flex flex-col justify-between group hover:bg-zinc-900/80 transition-colors`}>
+              <div className="flex justify-between items-start"><Newspaper className="w-6 h-6 text-zinc-400" /><ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors" /></div>
+              <div><h3 className="text-xl font-bold text-white mb-2">{t("coworkx_title")}</h3><p className="text-sm text-zinc-400">{t("coworkx_desc")}</p></div>
             </a>
             <div className={`${PANEL} rounded-3xl p-8 flex flex-col justify-between`}>
               <div className="text-xs font-mono text-zinc-500 uppercase">{t("tencent_period")}</div>
               <div><h3 className="text-xl font-bold text-white mb-2">{t("tencent_title")}</h3><p className="text-sm text-zinc-400">{t("tencent_desc")}</p></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MEDIA */}
-      <section id="media" className="py-24 border-t border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-sm font-mono tracking-widest text-zinc-500 uppercase mb-12">{t("section_media")}</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {t("media_list").split(",").map((name) => (
-              <div key={name} className={`${PANEL} rounded-2xl p-6 text-center`}>
-                <span className="text-sm font-medium text-zinc-300">{name}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
