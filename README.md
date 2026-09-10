@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Haoyang Zhang · Personal website
 
-## Getting Started
+Source for <https://autogame-17.github.io/>. Next.js 16 static export with English, Chinese, and Japanese content.
 
-First, run the development server:
+## Development and verification
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The production artifact is `out/`; serve this directory to verify the exact static site deployed to Pages. `next start` is not used for an exported site.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content
 
-## Learn More
+- `src/lib/i18n.ts`: localized biography, project descriptions, publication summaries, and career history.
+- `src/lib/publications.ts`: paper titles, ordered authors, years, arXiv identifiers, and research links.
+- `public/portrait-2026.jpg`: owner-provided 2026 portrait.
+- `public/avatar-new.png`: preserved 2021 portrait.
+- `public/evomap-logo-white.svg`: official EvoMap wordmark from `https://evomap.ai/brand/evomap-logo-white.svg`.
+- `src/lib/evomap.ts`: existing build-time network-statistics fetch, supplemented by a client refresh.
 
-To learn more about Next.js, take a look at the following resources:
+Publication metadata and historical achievement provenance are recorded in [docs/content-sources.md](docs/content-sources.md). Rankings are historical achievements, not live rankings. GitHub star/fork counts are deliberately not hardcoded.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The `.github/workflows/nextjs.yml` workflow builds and deploys `out/` to GitHub Pages on a push to `main`. The repository's Pages source should be **GitHub Actions**, not branch-based Jekyll publishing.
 
-## Deploy on Vercel
+After publishing, check the exact commit's workflow conclusion, then verify the public page, local image/font/script assets, all three languages, the 2026/2021 portrait switch, Scholar and paper links, and mobile layout.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Rollback
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Revert the release commit on `main` and push the revert through the same deployment workflow. Keep both portrait assets so that old versions and cached pages continue to resolve their images. Do not delete or recreate the Pages site.

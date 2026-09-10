@@ -9,10 +9,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
   
   body {
     @apply bg-black text-zinc-300 antialiased selection:bg-white selection:text-black;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }
 
