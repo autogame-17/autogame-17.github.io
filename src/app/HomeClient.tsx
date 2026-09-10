@@ -8,6 +8,7 @@ import { FaGithub, FaLinkedin, FaBilibili } from "react-icons/fa6";
 import { i18n, Locale } from "@/lib/i18n";
 import type { EvoStats } from "@/lib/evomap";
 import { publications, scholarUrl } from "@/lib/publications";
+import { getLocale, getServerLocale, subscribeLocale, switchLocale } from "@/lib/locale-store";
 
 function formatNum(n: number): string {
   if (n >= 1_000_000) return (n / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
@@ -17,39 +18,6 @@ function formatNum(n: number): string {
 
 const LOCALE_LABELS: Record<Locale, string> = { en: "EN", zh: "ZH", ja: "JA" };
 const PANEL = "bg-zinc-900/50 backdrop-blur-xl border border-white/5";
-let currentLocale: Locale = "en";
-
-function subscribeLocale(onChange: () => void) {
-  const sync = () => {
-    try {
-      const saved = localStorage.getItem("locale");
-      if (saved === "en" || saved === "zh" || saved === "ja") currentLocale = saved;
-    } catch {
-      // Language switching remains available when browser storage is disabled.
-    }
-    onChange();
-  };
-  sync();
-  window.addEventListener("storage", sync);
-  window.addEventListener("localechange", sync);
-  return () => {
-    window.removeEventListener("storage", sync);
-    window.removeEventListener("localechange", sync);
-  };
-}
-
-const getLocale = () => currentLocale;
-const getServerLocale = (): Locale => "en";
-
-function switchLocale(locale: Locale) {
-  currentLocale = locale;
-  try {
-    localStorage.setItem("locale", locale);
-  } catch {
-    // Storage is optional; the current tab still keeps the selected language.
-  }
-  window.dispatchEvent(new Event("localechange"));
-}
 
 interface HomeClientProps {
   initialStats: EvoStats;

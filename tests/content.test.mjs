@@ -13,6 +13,55 @@ async function loadData(path) {
 
 const { i18n } = await loadData("../src/lib/i18n.ts");
 const { publications, scholarUrl } = await loadData("../src/lib/publications.ts");
+const localeStore = await loadData("../src/lib/locale-store.ts");
+
+test("language preferences handle hydration, storage failures, cross-tab updates, and cleanup", () => {
+  const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const storageDescriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  let stored = "zh";
+  let denyRead = false;
+  let denyWrite = false;
+  const events = new EventTarget();
+  Object.defineProperty(globalThis, "window", { configurable: true, value: events });
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: {
+    getItem() { if (denyRead) throw new Error("storage disabled"); return stored; },
+    setItem(_key, value) { if (denyWrite) throw new Error("quota exceeded"); stored = value; },
+  } });
+  let unsubscribe;
+  try {
+    assert.equal(localeStore.getServerLocale(), "en");
+    let notifications = 0;
+    unsubscribe = localeStore.subscribeLocale(() => notifications++);
+    assert.equal(localeStore.getLocale(), "zh");
+    localeStore.switchLocale("en");
+    assert.equal(stored, "en");
+    assert.equal(localeStore.getLocale(), "en");
+    denyWrite = true;
+    localeStore.switchLocale("ja");
+    assert.equal(stored, "en");
+    assert.equal(localeStore.getLocale(), "ja", "failed writes must not restore the old stored language");
+    stored = "zh";
+    events.dispatchEvent(new Event("storage"));
+    assert.equal(localeStore.getLocale(), "zh");
+    stored = "invalid";
+    events.dispatchEvent(new Event("storage"));
+    assert.equal(localeStore.getLocale(), "zh");
+    denyRead = true;
+    localeStore.switchLocale("ja");
+    assert.equal(localeStore.getLocale(), "ja");
+    unsubscribe();
+    const previousNotifications = notifications;
+    events.dispatchEvent(new Event("storage"));
+    events.dispatchEvent(new Event("localechange"));
+    assert.equal(notifications, previousNotifications);
+  } finally {
+    unsubscribe?.();
+    if (windowDescriptor) Object.defineProperty(globalThis, "window", windowDescriptor);
+    else delete globalThis.window;
+    if (storageDescriptor) Object.defineProperty(globalThis, "localStorage", storageDescriptor);
+    else delete globalThis.localStorage;
+  }
+});
 
 for (const locale of ["en", "zh", "ja"]) {
   test(`${locale}: every translation is present and nonempty`, () => {
