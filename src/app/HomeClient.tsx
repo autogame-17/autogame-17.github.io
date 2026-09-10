@@ -8,6 +8,8 @@ import { FaGithub, FaLinkedin, FaBilibili } from "react-icons/fa6";
 import { i18n, Locale } from "@/lib/i18n";
 import type { EvoStats } from "@/lib/evomap";
 import { publications, scholarUrl } from "@/lib/publications";
+import PortraitCarousel from "./PortraitCarousel";
+import { projectBadges } from "@/lib/project-badges";
 import { getLocale, getServerLocale, subscribeLocale, switchLocale } from "@/lib/locale-store";
 
 function formatNum(n: number): string {
@@ -25,7 +27,6 @@ interface HomeClientProps {
 
 export default function HomeClient({ initialStats }: HomeClientProps) {
   const locale = useSyncExternalStore(subscribeLocale, getLocale, getServerLocale);
-  const [portraitYear, setPortraitYear] = useState<2026 | 2021>(2026);
   const [stats, setStats] = useState<EvoStats>(initialStats);
   const t = useCallback((key: string) => i18n[locale][key] ?? key, [locale]);
 
@@ -104,9 +105,7 @@ export default function HomeClient({ initialStats }: HomeClientProps) {
               ))}
             </div>
           </motion.div>
-          <motion.figure initial={false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="lg:col-span-5 w-full max-w-md mx-auto lg:max-w-none">
-            <div className="relative aspect-[4/5] bg-zinc-900 rounded-2xl">
-              <Image id="portrait" src={portraitYear === 2026 ? "/portrait-2026.jpg" : "/avatar-new.png"} alt={`${t("portrait_alt")} — ${portraitYear}`} fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover object-top rounded-2xl" priority />
+          <PortraitCarousel locale={locale}>
               <a href="https://evomap.ai" target="_blank" rel="noopener noreferrer" aria-label={t("network_link")} className="absolute -right-2 bottom-6 bg-zinc-950/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl group">
                 <div className="flex items-center gap-4 mb-2">
                   <Image src="/evomap-logo-white.svg" alt="EvoMap" width={110} height={25} />
@@ -116,18 +115,7 @@ export default function HomeClient({ initialStats }: HomeClientProps) {
                 <div className="text-2xl font-bold text-white tabular-nums">{formatNum(stats.total_nodes)}</div>
                 <div className="text-xs text-zinc-400">{t("stat_nodes")}</div>
               </a>
-            </div>
-            <figcaption className="flex items-center justify-between gap-4 pt-4 text-sm text-zinc-400">
-              <span aria-live="polite">{t("portrait_label")} · {portraitYear}</span>
-              <div className="flex gap-1 rounded-full border border-zinc-800 p-1" role="group" aria-label={t("portrait_select")}>
-                {([2026, 2021] as const).map((year) => (
-                  <button key={year} type="button" aria-pressed={portraitYear === year} aria-controls="portrait" onClick={() => setPortraitYear(year)} className={`px-4 min-h-10 rounded-full ${portraitYear === year ? "bg-white text-black" : "hover:text-white"}`}>
-                    {year}
-                  </button>
-                ))}
-              </div>
-            </figcaption>
-          </motion.figure>
+          </PortraitCarousel>
         </div>
       </section>
 
@@ -184,18 +172,23 @@ export default function HomeClient({ initialStats }: HomeClientProps) {
           </a>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
             {[
-              { id: "evolver", href: "https://github.com/EvoMap/evolver", icon: Code2, honors: ["evolver_rank", "evolver_clawhub"] },
-              { id: "autoresearch", href: "https://github.com/EvoMap/AutoResearch", icon: FlaskConical, honors: ["autoresearch_rank", "autoresearch_hf"] },
-            ].map(({ id, href, icon: Icon, honors }) => (
+              { id: "evolver", href: "https://github.com/EvoMap/evolver", icon: Code2, badges: projectBadges.evolver },
+              { id: "autoresearch", href: "https://github.com/EvoMap/AutoResearch", icon: FlaskConical, badges: projectBadges.autoresearch },
+            ].map(({ id, href, icon: Icon, badges }) => (
               <article key={id} className={`${PANEL} rounded-3xl p-8 md:p-10 flex flex-col`}>
                 <div className="flex items-center gap-3 mb-6">
                   <Icon className="w-6 h-6 text-zinc-400" />
                   <h3 className="text-2xl md:text-3xl font-bold text-white">{t(`${id}_title`)}</h3>
                 </div>
                 <p className="text-zinc-400 leading-relaxed mb-6">{t(`${id}_desc`)}</p>
-                <ul className="space-y-2 text-sm text-zinc-200 mb-8">
-                  {honors.map((key) => <li key={key} className="border-l-2 border-zinc-600 pl-3">{t(key)}</li>)}
-                </ul>
+                <div className="flex flex-col items-start gap-3 mb-8">
+                  {badges.map((badge) => (
+                    <a key={badge.src} href={badge.href} target="_blank" rel="noopener noreferrer" className="block w-full max-w-[350px] rounded-xl hover:opacity-90 transition-opacity">
+                      <Image src={badge.src} alt={badge.alt} width={250} height={55} className="w-full h-auto" />
+                    </a>
+                  ))}
+                  {id === "evolver" && <p className="text-sm text-zinc-300 mt-1">{t("evolver_clawhub")}</p>}
+                </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-auto text-sm">
                   <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white hover:underline"><FaGithub /> {t("view_project")} <ArrowUpRight className="w-4 h-4" /></a>
                   <a href={id === "evolver" ? "https://trendshift.io/repositories/26015" : "https://github.com/EvoMap/AutoResearch#readme"} target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-white underline underline-offset-4">{t("project_record")}</a>

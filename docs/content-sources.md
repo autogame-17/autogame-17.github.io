@@ -28,6 +28,16 @@ Cross-checked against the owner's Scholar profile and each arXiv abstract page. 
 - CoWork-X: <https://arxiv.org/abs/2602.05004> (2026)
 - GameGPT: <https://arxiv.org/abs/2310.08067> (2023; revised 2025)
 
+## Original ranking badge images
+
+The project cards display these three upstream SVG badges, downloaded unchanged on 2026-09-10 and served locally so third-party image availability cannot break the page. Each badge links to its original ranking record or paper page.
+
+- Evolver: <https://trendshift.io/api/badge/repositories/26015>
+- AutoResearch (Python): <https://trendshift.io/api/badge/trendshift/repositories/202902/daily?language=Python>
+- AutoResearch (Hugging Face): `docs/images/hf-trending-first.svg` from <https://github.com/EvoMap/AutoResearch>
+
+The Evolver upstream image uses static HTML text in SVG `foreignObject` elements; it is embedded as an image, not injected into the page DOM. Original artwork and labels are preserved.
+
 ## Featured essay
 
 The owner requested a prominent link to *Toward Collective Superintelligence* / *通向群体超级智能* / *集合的超知能への道*. The article is dated 2026-07-29. All three destinations were retrieved successfully; the English path redirects to the unprefixed English route. The summaries distinguish demonstrated efficiency benefits from unproven collective-superintelligence goals.

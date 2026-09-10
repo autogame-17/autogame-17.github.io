@@ -14,6 +14,24 @@ async function loadData(path) {
 const { i18n } = await loadData("../src/lib/i18n.ts");
 const { publications, scholarUrl } = await loadData("../src/lib/publications.ts");
 const localeStore = await loadData("../src/lib/locale-store.ts");
+const { projectBadges } = await loadData("../src/lib/project-badges.ts");
+
+test("three original ranking badges have local images and canonical destination links", async () => {
+  const badges = Object.values(projectBadges).flat();
+  assert.equal(badges.length, 3);
+  assert.equal(projectBadges.evolver.length, 1);
+  assert.equal(projectBadges.autoresearch.length, 2);
+  assert.equal(new URL(projectBadges.evolver[0].href).pathname, "/repositories/26015");
+  assert.equal(new URL(projectBadges.autoresearch[0].href).pathname, "/repositories/202902");
+  assert.equal(projectBadges.autoresearch[1].href, "https://huggingface.co/papers/2608.17906");
+  for (const badge of badges) {
+    const svg = await readFile(new URL(`../public${badge.src}`, import.meta.url), "utf8");
+    assert.ok(svg.includes("<svg"));
+    assert.ok(!svg.includes("<script"));
+    assert.ok(svg.includes("#1"));
+    assert.ok(badge.alt.includes("#1"));
+  }
+});
 
 test("language preferences handle hydration, storage failures, cross-tab updates, and cleanup", () => {
   const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, "window");
